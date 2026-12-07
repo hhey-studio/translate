@@ -96,13 +96,18 @@ class TableMaker extends FieldSerializer
             return null;
         }
 
+        // An empty table is stored as {"rows": "", "columns": []}, so either key
+        // can be a string instead of an array.
+        $columns = is_array($value['columns'] ?? null) ? $value['columns'] : [];
+        $rows = is_array($value['rows'] ?? null) ? $value['rows'] : [];
+
         $rows = array_map(
             fn($row) => is_array($row) ? array_values($row) : [],
-            array_values($value['rows'] ?? [])
+            array_values($rows)
         );
 
         return [
-            'columns' => array_values($value['columns'] ?? []),
+            'columns' => array_values($columns),
             'rows' => $rows,
         ];
     }
